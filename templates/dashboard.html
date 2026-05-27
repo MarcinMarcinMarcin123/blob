@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IBS - Dashboard</title>
+    <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
+    
+    <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-colors-2025.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../static/styles.css" type="text/css"/>
+</head>
+<body>
+    
+<div id="drag-overlay">
+            Drop file to upload it
+        </div>
+<script src="../static/globalDragDrop.js"></script>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+    <section class="w3-center w3-flex" style="gap: 10px; flex-flow: column wrap;">
+
+
+        <div class="w3-flex w3-container w3-asphalt w3-margin w3-padding-32 w3-round-large" style="max-height: 200px; gap: 10px; flex-flow: row; align-items: center;">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthedinosaurs.org%2Fwp-content%2Fuploads%2F2023%2F11%2FF-Iguanodon_page-0001.jpg.webp&f=1&nofb=1&ipt=97a020438d2944fc818c431172d916e0bc2b34bc6c4cbf417ef2d6362ea10494" class="w3-border w3-circle" style="height: 125px; width: 125px;"/>
+            <div class="w3-container" style="max-height: 200px;">
+                <h1>Welcome {{ username }}</h1>
+                <h2>Photos uploaded/Total storage</h2>
+                <a href="/logout">Log out</a>
+            </div>
+        </div>
+        <div class="w3-container w3-round-large w3-margin w3-padding-32 w3-asphalt w3-round-larg w3-flex " style="flex-flow: row wrap; max-width: 100%;">
+
+            {% for file in files %}
+
+                <div class="w3-display-container w3-hover-opacity">
+                    <img src="/thumbnail/{{ file.Id }}" style="height: 200px; width: auto;"/>
+                    <div class="w3-display-middle w3-display-hover w3-flow" style="flex-direction: column;">
+                        <div>{{ file.OriginalFileName }}</div>
+                        <form action="/download/{{ file.Id }}">
+                            <button type="submit">
+                                Download
+                            </button>
+                        </form>
+                        <form action="/delete/{{ file.Id }}" method="POST">
+                            <button type="submit">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+        <hr>
+
+    <form
+         action="/delete-account"
+         method="POST"
+         onsubmit="return confirm('Do you really want to delete your account?')"
+    >
+
+        <button type="submit">
+
+            Delete your account
+
+        </button>
+
+    </form>
+</body>
+</html>
